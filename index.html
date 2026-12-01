@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pesquisa UNATI: celular e segurança digital</title>
+<style>
+:root{color-scheme:light;--bg:#fbf8f1;--fg:#1d1d1b;--mu:#575757;--ac:#1f5a8c;--acf:#fff;--sel:#dcebf7;--bd:#8aa4bb;--cd:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:calc(var(--fs,22)*1px)/1.45 system-ui,"Segoe UI",Arial,sans-serif}
+main{max-width:820px;margin:0 auto;padding:14px}
+.bar{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-bottom:10px}
+.bar button{font-size:18px;padding:8px 14px;min-height:46px}
+button{font:inherit;border:2px solid var(--ac);background:transparent;color:var(--fg);border-radius:14px;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:4px solid var(--ac);outline-offset:2px}
+button.p{background:var(--ac);color:var(--acf);font-weight:700;padding:14px 26px;min-height:58px}
+button:disabled{opacity:.4;cursor:default}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:18px;padding:clamp(14px,4vw,28px)}
+h1{font-size:1.25em;margin:.2em 0 .5em;line-height:1.3}
+h1:focus{outline:none}
+.note{color:var(--mu);font-size:.8em}
+.prog{height:12px;background:var(--sel);border-radius:8px;overflow:hidden;margin:6px 0 14px}
+.prog i{display:block;height:100%;background:var(--ac)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin:12px 0}
+.opt{position:relative;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;text-align:center;width:100%;padding:18px 14px;min-height:120px;border:3px solid var(--bd);border-radius:20px;background:var(--cd);line-height:1.3}
+.opt .ic{font-size:2em;line-height:1}
+.opt.on{background:var(--sel);border-color:var(--ac);box-shadow:inset 0 0 0 3px var(--ac);font-weight:700}
+.opt.on::after{content:"✓";position:absolute;top:8px;right:12px;width:1.5em;height:1.5em;border-radius:50%;background:var(--ac);color:var(--acf);font-size:.9em;line-height:1.5em;font-weight:700}
+.st{display:flex;gap:6px;margin:4px 0 6px}
+.st i{flex:1;height:10px;border-radius:6px;background:var(--sel)}
+.st i.d{background:var(--bd)}
+.st i.c{background:var(--ac)}
+.phone{max-width:420px;margin:0 auto 16px;border:4px solid var(--fg);border-radius:28px;padding:14px;background:var(--bg)}
+.phone .who{font-size:.75em;color:var(--mu);text-align:center;margin-bottom:8px}
+.phone .bub{background:var(--sel);border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:.9em}
+.cl{font-size:.8em;color:var(--mu);margin-top:10px}
+.cap{background:var(--sel);border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:.92em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);padding:0;border:0;margin:0}
+.row{display:flex;gap:12px;justify-content:space-between;margin-top:20px;flex-wrap:wrap}
+.row button{flex:1 1 160px}
+.intro{background:var(--sel);padding:12px 14px;border-radius:12px;margin:0 0 14px;font-size:.88em}
+.box{border:2px dashed var(--bd);border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:.92em}
+.hd{color:var(--mu);font-size:.85em;margin:0 0 4px}
+input[type=number],input[type=text],textarea,select{font:inherit;width:100%;padding:12px;border:2px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--fg)}
+input[type=number]{max-width:200px}
+textarea{height:170px}
+.lnk{background:none;border:none;text-decoration:underline;color:var(--mu);font-size:.8em;min-height:44px}
+.tm{margin:0 0 12px}.tm:last-child{margin-bottom:0}.tm strong{display:block}
+.err{color:#b3261e;font-size:.85em;min-height:1.2em}
+</style>
+</head>
+<body>
+<main>
+<div class="bar" role="toolbar" aria-label="Acessibilidade">
+<button id="fm" aria-label="Diminuir letra">A−</button>
+<button id="fp" aria-label="Aumentar letra">A+</button>
+<button id="sp" aria-label="Ligar ou desligar o narrador" aria-pressed="false">Narrador: desligado</button>
+</div>
+<div id="app" class="card" aria-live="polite"></div>
+</main>
+<script>
+/* ===== PERGUNTAS =====
+ S(chave, texto, [opções], extras)  -> escolha única
+ M(chave, texto, [[código, texto, 1=exclusiva],...], extras) -> várias respostas
+ N(chave, texto, extras) -> número | D(chave, texto, extras) -> data de nascimento | T(chave, texto, extras) -> texto livre (opcional)
+ extras: i = aviso azul, h = título acima, box = quadro de exemplo, nr = 1 acrescenta "Prefiro não responder" */
+var Q=[];
+function S(k,t,o,x){Q.push(Object.assign({k:k,t:t,y:"s",o:o},x))}
+function M(k,t,o,x){Q.push(Object.assign({k:k,t:t,y:"m",o:o},x))}
+function N(k,t,x){Q.push(Object.assign({k:k,t:t,y:"n"},x))}
+function T(k,t,x){Q.push(Object.assign({k:k,t:t,y:"t"},x))}
+function D(k,t,x){Q.push(Object.assign({k:k,t:t,y:"d"},x))}
+var SDN=["Consigo sozinho(a)","Consigo com dificuldade","Não consigo"],NAF=["Nunca","Algumas vezes","Muitas vezes"];
+/* BLOCO 1 */
+D("p01_data_nascimento","Qual é a sua data de nascimento?",{i:"Vamos começar com perguntas sobre você. Não existe resposta certa ou errada."});
+S("p02_sexo","Sexo:",["Feminino","Masculino","Prefiro não responder"]);
+S("p03_cor_raca","Como você se declara em relação à sua cor ou raça?",["Branca","Parda","Preta","Amarela","Indígena","Prefiro não informar"]);
+S("p04_estado_civil","Estado civil atual:",["Casado(a) ou união estável","Viúvo(a)","Separado(a) ou divorciado(a)","Solteiro(a)"]);
+S("p05_escolaridade","Qual é a sua escolaridade? (a mais alta que você completou)",["Não estudei ou Ensino Fundamental incompleto","Ensino Fundamental completo (até 8ª série / 9º ano)","Ensino Médio completo (2º grau)","Ensino Superior completo (faculdade)","Pós-graduação (especialização, mestrado ou doutorado)"]);
+S("p06_trabalho","Qual é a sua situação de trabalho atual?",["Aposentado(a), não trabalho atualmente","Aposentado(a), mas continuo trabalhando","Trabalho atualmente (ainda não sou aposentado(a))","Pensionista / Do lar / Sem atividade remunerada"]);
+T("p06b_profissao","Qual foi (ou é) a sua profissão principal? (opcional)",{short:1});
+/* BLOCO 2 */
+M("p08_aparelhos","Quais destes aparelhos com internet você usa no dia a dia?",[["celular","Celular (smartphone)"],["computador","Computador ou notebook"],["tablet","Tablet"],["smart_tv","TV com internet (Smart TV)"],["nenhum","Não uso nenhum aparelho com internet",1]],{i:"Agora, sobre o acesso à internet."});
+S("p09_acesso_internet","Como você entra na internet na maior parte do tempo?",["Pelo Wi-Fi de casa","Pela internet do chip do celular (dados móveis)","Pelos dois (Wi-Fi e internet do chip)","Não tenho internet / Não sei dizer"]);
+S("p10_aparelho_proprio","O celular (ou aparelho) que você mais usa é:",["Só meu","Dividido com outra pessoa da casa","Não tenho aparelho próprio"]);
+S("p11_autonomia","Você consegue usar o celular ou a internet na hora que tem vontade?",["Sim, uso a hora que quero, sozinho(a)","Sim, mas às vezes preciso pedir ajuda para alguém","Só uso quando outra pessoa me ajuda ou empresta"]);
+/* BLOCO 3 */
+S("p12_freq_internet","Com que frequência você usa a internet?",["Todos os dias","Alguns dias na semana","De vez em quando","Nunca"],{i:"Agora, o que você faz e sabe fazer no celular."});
+S("p13_tempo_smartphone","Há quanto tempo você usa celular com internet (smartphone)?",["Não uso","Menos de 1 ano","De 1 a 5 anos","Mais de 5 anos"]);
+M("p14_usos","Para que você costuma usar o celular ou a internet?",[["whatsapp","Conversar no WhatsApp (mensagens, áudios ou chamadas)"],["redes","Ver redes sociais (Facebook, Instagram, TikTok)"],["videos","Assistir vídeos, filmes ou novelas (YouTube, Netflix etc.)"],["banco_pix","Usar aplicativo de banco, pagar contas ou fazer Pix"],["compras","Fazer compras pela internet"],["saude","Marcar consultas ou buscar informações sobre saúde"],["noticias","Ler notícias"]]);
+var H15="Marque o quanto você consegue fazer SOZINHO(A):";
+S("p15a_instalar_app","Baixar e instalar um aplicativo novo no celular",SDN,{h:H15});
+S("p15b_saude_confiavel","Buscar informações confiáveis sobre saúde na internet",SDN,{h:H15});
+S("p15c_checar_noticia","Conferir se uma notícia recebida no WhatsApp é verdadeira ou falsa",SDN,{h:H15});
+S("p15d_senha_protecao","Criar uma senha segura ou ativar proteção extra (como código de confirmação no WhatsApp/banco)",SDN,{h:H15});
+/* BLOCO 4 */
+M("p16_dificuldades","Ao usar o celular, você sente alguma destas dificuldades?",[["letra_pequena","Letras muito pequenas para ler"],["botao_pequeno","Botões pequenos difíceis de apertar"],["visao_audicao","Cansaço nos olhos ou dificuldade para ouvir"],["esquece_senha","Esqueço senhas ou os passos para fazer as coisas"],["nenhuma","Não sinto nenhuma dessas dificuldades",1]],{i:"Agora, situações do dia a dia no celular. Hoje em dia quase todo mundo recebe mensagens estranhas, de qualquer idade."});
+S("p17_pagamentos","Quando precisa pagar uma conta, fazer Pix ou resolver algo importante pelo celular, você:",["Faz tudo sozinho(a)","Faz, mas pede para alguém conferir","Pede para um familiar ou outra pessoa fazer por você","Não faço esse tipo de coisa pelo celular"]);
+S("p18_numero_desconhecido","Quando o telefone toca de um número que você não conhece, o que costuma fazer?",["Atendo sempre e converso","Atendo, mas desligo se for oferta ou cobrança","Não atendo (deixo tocar ou bloqueio)"]);
+S("p19_links","Você costuma abrir links de promoções, sorteios ou cupons que chegam sem você ter pedido?",["Nunca","Poucas vezes","Algumas vezes","Muitas vezes"]);
+S("p20a_exemplo_a","O que o(a) senhor(a) faria primeiro nessa situação? (marque apenas UMA opção)",["Clicaria no link na hora para resolver logo","Ligaria para o número que veio escrito na própria mensagem","Não clicaria e ligaria para o telefone oficial do banco/INSS (ou iria até a agência)","Mostraria para um familiar ou pessoa de confiança antes de fazer qualquer coisa","Apagaria a mensagem e ignoraria"],{box:{tag:"Exemplo A",img:"exemplo-a.jpg",cap:"Veja a cena: um senhor está em casa quando recebe, no celular, uma mensagem de um número que ele não conhece. A mensagem diz que o benefício ou a conta bancária dele será bloqueado hoje, às 18 horas, e pede que ele clique em um link ou ligue para um telefone. Ele fica assustado e com pressa.",who:"Número desconhecido (com foto/logo de banco ou INSS)",msg:"AVISO URGENTE: Seu benefício ou conta bancária será bloqueado HOJE às 18h por falta de recadastramento. Regularize agora em: bit.ly/regularizar-hoje ou ligue 0800-XXX-XXXX."},ic:["🖱️","📞","🏦","👨‍👩‍👧","🗑️"]});
+S("p20b_exemplo_b","Para o(a) senhor(a), essa mensagem parece ser:",["Provavelmente verdadeira","Provavelmente golpe / falsa","Não sei dizer"],{box:{tag:"Exemplo B",img:"exemplo-b.jpg",cap:"Veja a cena: uma pessoa está em casa quando recebe, no WhatsApp, uma mensagem de um número novo, com a foto de um parente. A mensagem diz que a pessoa trocou de número e pede um Pix urgente para pagar uma conta. Ela fica na dúvida. Leia a mensagem com atenção.",who:"WhatsApp: número novo (com foto de um familiar)",msg:"Oi, troquei de número! Salva esse novo. Estou precisando pagar uma conta urgente e o aplicativo do meu banco travou, consegue fazer um Pix para mim agora? Mais tarde eu te devolvo!"},ic:["✅","🚨","❓"]});
+/* BLOCO 5 */
+S("p21_mora_com","Com quem você mora atualmente?",["Moro sozinho(a)","Com marido/esposa ou companheiro(a)","Com filhos, netos ou outros parentes","Outro (residência coletiva, amigos etc.)"],{i:"Agora, sobre as pessoas que ajudam você."});
+S("p22_ajuda_celular","Quando tem uma dúvida ou problema no celular, a quem você pede ajuda primeiro?",["Filhos, netos ou outros familiares","Amigos, colegas da UNATI ou vizinhos","Professores, loja ou técnico de celular","Resolvo sozinho(a)","Não tenho a quem pedir ajuda"]);
+S("p23_consulta_antes","Antes de fazer um pagamento de valor alto, empréstimo ou transferência para alguém, você conversa com alguém de confiança?",["Sempre","Às vezes","Nunca (decido sozinho(a))"]);
+/* BLOCO 6 */
+M("p24_meios_golpe","Por quais meios você já recebeu mensagens ou ligações suspeitas de golpe?",[["ligacao","Ligação telefônica"],["whatsapp","WhatsApp"],["sms","SMS (mensagem de texto)"],["rede_social","Facebook ou Instagram"],["email","E-mail"],["carta","Carta ou correspondência"],["nunca","Nunca recebi",1]],{i:"Hoje em dia, quase todo mundo recebe mensagens falsas ou tentativas de golpe, em todas as idades. Marque com tranquilidade o que já aconteceu com você."});
+S("p25_tentativa_12m","Nos últimos 12 meses, alguém tentou aplicar um golpe em você por telefone, WhatsApp ou internet?",["Não","Sim, 1 ou 2 vezes","Sim, várias vezes (3 ou mais)"]);
+M("p26_situacoes","Alguma destas situações já aconteceu com você?",[["compra_nao_chegou","Comprei algo pela internet e o produto não chegou (ou veio diferente)"],["pix_falso_parente","Enviei dinheiro/Pix para alguém que fingiu ser parente ou conhecido"],["passou_dados","Passei dados ou senha para alguém que fingiu ser do banco, INSS ou loja"],["clonagem","Clonaram meu cartão ou invadiram meu WhatsApp / rede social"],["boleto_premio","Paguei boleto falso ou caí em promessa de prêmio / investimento"],["outro","Sofri outro tipo de golpe"],["nenhuma","Nenhuma dessas situações aconteceu comigo",1]],{nr:1});
+S("p27_perdeu_dinheiro","Ao todo, você já chegou a perder dinheiro por causa de algum golpe ou fraude digital?",["Não, nunca perdi dinheiro","Sim, 1 vez","Sim, mais de 1 vez"],{nr:1});
+M("p28_depois","Se alguma dessas situações já aconteceu com você (ou caso acontecesse), o que você fez ou faria depois?",[["contou","Contei (ou contaria) para familiares ou amigos próximos"],["procurou_orgao","Procurei (ou procuraria) o banco, a polícia ou o Procon"],["sozinho","Bloqueei o contato e resolvi sozinho(a), sem contar para ninguém"],["vergonha","Não contei (ou não contaria) para ninguém por vergonha ou medo de bronca/censura"],["sem_saber","Não soube (ou não saberia) a quem recorrer"],["nr","Nunca passei por isso e prefiro não responder",1]]);
+S("p29_fake_news","Você já acreditou ou compartilhou uma notícia da internet/WhatsApp e depois descobriu que era falsa (fake news)?",["Nunca","Sim, 1 ou 2 vezes","Sim, várias vezes","Não sei dizer"]);
+/* BLOCO 7 */
+var H30="No seu dia a dia, com que frequência você sente:";
+S("p30a_falta_companhia","Falta de companhia",NAF,{h:H30,nr:1,i:"Últimas perguntas, sobre bem-estar e dinheiro. Responda como se sentir mais à vontade."});
+S("p30b_isolamento","Que está isolado(a) das outras pessoas",NAF,{h:H30,nr:1});
+S("p30c_excluido","Que é deixado(a) de lado / excluído(a)",NAF,{h:H30,nr:1});
+S("p31_triste","Nas últimas semanas, você tem se sentido triste, desanimado(a) ou sem energia para fazer as coisas?",["Não","Poucas vezes","Frequentemente"],{nr:1});
+S("p32_reacao_oferta","Quando recebe uma oferta muito boa, história emocionante ou aviso de prêmio de alguém que não conhece, qual costuma ser a sua primeira reação?",["Desconfio logo e não dou atenção","Fico curioso(a) ou na dúvida e checo/pergunto antes","Costumo achar que pode ser verdade de primeira"]);
+var H33="Sobre sua vida financeira:";
+S("p33a_imprevisto_2000","Se hoje surgisse um imprevisto de R$ 2.000, o quanto você teria facilidade para conseguir esse valor em até 30 dias?",["Conseguiria com facilidade","Conseguiria com dificuldade","Não conseguiria"],{h:H33,nr:1});
+S("p33b_investimento_arriscado","Você arriscaria parte do seu dinheiro em uma proposta que promete lucro muito alto e rápido?",["Com certeza não","Talvez, dependendo da proposta","Sim, arriscaria"],{h:H33,nr:1});
+S("p33c_apostas","Com que frequência você joga na loteria, raspadinha, bingo ou apostas pelo celular?",["Nunca","De vez em quando","Toda semana"],{h:H33,nr:1});
+/* BLOCO 8 */
+T("p34_relato","Se quiser, conte em poucas linhas alguma experiência sua (ou de alguém próximo) com golpes, mensagens suspeitas ou dificuldades no uso do celular (opcional):",{i:"Quase no fim! Esta pergunta é opcional."});
+S("p35_renda","Qual é a renda mensal aproximada da sua casa (somando quem mora com você)?",["Até 1 salário mínimo (até R$ 1.621)","De 1 a 3 salários mínimos (R$ 1.622 a R$ 4.863)","De 3 a 5 salários mínimos (R$ 4.864 a R$ 8.105)","Mais de 5 salários mínimos (acima de R$ 8.105)","Prefiro não informar"],{i:"Última pergunta. Muito obrigado pela paciência!"});
+/* ===== FIM DAS PERGUNTAS ===== */
+
+var NR="Prefiro não responder";
+Q.forEach(function(z){if(z.nr){if(z.y==="s")z.o=z.o.concat([NR]);else z.o=z.o.concat([["nr",NR,1]])}});
+var ICO={celular:"📱",computador:"💻",tablet:"📟",smart_tv:"📺",nenhum:"🚫",whatsapp:"💬",redes:"👍",videos:"▶️",banco_pix:"🏦",compras:"🛒",saude:"🩺",noticias:"📰",letra_pequena:"🔎",botao_pequeno:"👆",visao_audicao:"👂",esquece_senha:"🔑",nenhuma:"✅",ligacao:"📞",sms:"✉️",rede_social:"👥",email:"📧",carta:"📮",nunca:"✅",compra_nao_chegou:"📦",pix_falso_parente:"💸",passou_dados:"🪪",clonagem:"🕵️",boleto_premio:"🎁",outro:"❓",nr:"🤐"};
+var LAB={"Consigo sozinho(a)":"🟢","Consigo com dificuldade":"🟡","Não consigo":"🔴","Prefiro não responder":"🤐","Prefiro não informar":"🤐","Feminino":"👩","Masculino":"👨","Nunca":"⚪","Às vezes":"🟡","Frequentemente":"🔴"};
+var KI={};Q.forEach(function(z,i){KI[z.k]=i});
+var SKA=["p09_acesso_internet","p10_aparelho_proprio","p11_autonomia","p12_freq_internet"];
+var SKB=["p13_tempo_smartphone","p14_usos","p15a_instalar_app","p15b_saude_confiavel","p15c_checar_noticia","p15d_senha_protecao","p16_dificuldades","p17_pagamentos","p19_links","p20a_exemplo_a","p20b_exemplo_b"];
+var BL=[{k:"p01_data_nascimento",n:"Sobre você"},{k:"p08_aparelhos",n:"Acesso"},{k:"p12_freq_internet",n:"O que você faz"},{k:"p16_dificuldades",n:"Situações"},{k:"p21_mora_com",n:"Quem ajuda"},{k:"p24_meios_golpe",n:"Golpes"},{k:"p30a_falta_companhia",n:"Bem-estar"},{k:"p34_relato",n:"Para finalizar"}];
+var ENDPOINT="https://script.google.com/macros/s/AKfycbywuZGQc03vUBD7bFuZc69tH3aDmAIiWW70gAFUovolbaTpzSdDUoa0vZnqjVwswd2G/exec";
+var SHOWIC=false;var cloud=false;
+var app=document.getElementById("app"),root=document.documentElement,fs=22,idx=-1,ans=[],R=[],dev="A1";
+try{R=JSON.parse(localStorage.getItem("resp")||"[]");dev=localStorage.getItem("dev")||"A1";fs=+localStorage.getItem("fs")||22}catch(e){}
+function save(){try{localStorage.setItem("resp",JSON.stringify(R))}catch(e){}}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function setFs(d){fs=Math.max(16,Math.min(42,fs+d));root.style.setProperty("--fs",fs);try{localStorage.setItem("fs",fs)}catch(e){}}
+root.style.setProperty("--fs",fs);
+document.getElementById("fm").onclick=function(){setFs(-3)};
+document.getElementById("fp").onclick=function(){setFs(3)};
+var narr=false;try{narr=localStorage.getItem("narr")==="1"}catch(e){}
+function stopSpeech(){if(window.speechSynthesis)speechSynthesis.cancel()}
+function narrate(){
+ if(!narr||!window.speechSynthesis)return;stopSpeech();
+ app.querySelectorAll(".intro,.cap,.phone .bub,.hd,h1,.opt").forEach(function(x){
+  var u=new SpeechSynthesisUtterance(x.innerText);u.lang="pt-BR";u.rate=.9;speechSynthesis.speak(u)})}
+function paintNarr(){var b=document.getElementById("sp");b.textContent="Narrador: "+(narr?"ligado":"desligado");b.setAttribute("aria-pressed",String(narr))}
+document.getElementById("sp").onclick=function(){narr=!narr;try{localStorage.setItem("narr",narr?"1":"0")}catch(e){}paintNarr();if(narr)narrate();else stopSpeech()};
+paintNarr();
+function focusTop(){var h=app.querySelector("h1");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}window.scrollTo(0,0)}
+var VERSAO="v1";
+var adm={cod:"",turma:"",momento:"",acomp:"",versao:VERSAO},lastCod="";
+try{var sv=JSON.parse(localStorage.getItem("adm")||"{}");adm.turma=sv.turma||"";lastCod=sv.cod||""}catch(e){}
+function saveAdm(){try{localStorage.setItem("adm",JSON.stringify({cod:lastCod,turma:adm.turma}))}catch(e){}}
+function nextCode(c){var m=/^P(\d+)$/i.exec(c||"");return m?"P"+String(+m[1]+1).padStart(m[1].length,"0"):""}
+function cpfOk(v){var d=v.replace(/\D/g,"");if(d.length!==11||/^(\d)\1{10}$/.test(d))return false;
+ for(var t=9;t<11;t++){var sm=0;for(var k=0;k<t;k++)sm+=+d[k]*(t+1-k);if((sm*10)%11%10!==+d[t])return false}return true}
+function maskCpf(v){var d=v.replace(/\D/g,"").slice(0,11);
+ if(d.length>9)return d.slice(0,3)+"."+d.slice(3,6)+"."+d.slice(6,9)+"-"+d.slice(9);
+ if(d.length>6)return d.slice(0,3)+"."+d.slice(3,6)+"."+d.slice(6);
+ if(d.length>3)return d.slice(0,3)+"."+d.slice(3);return d}
+function admin(){
+ stopSpeech();app.textContent="";
+ app.appendChild(el("h1","","Identificação do participante"));
+ app.appendChild(el("p","note","Preenchida pelo monitor com a pessoa. O CPF (ou o nome) serve só para identificar a participação e fica separado das respostas na análise. Versão do instrumento: "+VERSAO));
+ function fld(lab,n){var w=el("div","");w.style.margin="14px 0";w.appendChild(el("label","hd",lab));w.appendChild(n);app.appendChild(w);return n}
+ function inp(v,ph){var i=el("input");i.type="text";i.value=v||"";i.autocomplete="off";if(ph)i.placeholder=ph;return i}
+ function sel(opts,v){var s=el("select");s.appendChild(new Option("Selecione…",""));opts.forEach(function(o){s.appendChild(new Option(o[1],o[0]))});s.value=v||"";return s}
+ var c=fld("Código do participante (da lista, ex.: P001)",inp(nextCode(lastCod),"P001"));
+ var cpfMode=true,cpfIn=inp("","000.000.000-00"),nmIn=inp("","Nome completo");
+ cpfIn.inputMode="numeric";cpfIn.maxLength=14;cpfIn.oninput=function(){cpfIn.value=maskCpf(cpfIn.value)};
+ var idw=el("div","");idw.style.margin="14px 0";app.appendChild(idw);
+ function paintId(){idw.textContent="";
+  idw.appendChild(el("label","hd",cpfMode?"CPF do participante":"Nome completo do participante"));
+  idw.appendChild(cpfMode?cpfIn:nmIn);
+  var sw=el("button","lnk",cpfMode?"Não sei o CPF":"Voltar a informar o CPF");
+  sw.onclick=function(){cpfMode=!cpfMode;er.textContent="";paintId();(cpfMode?cpfIn:nmIn).focus()};idw.appendChild(sw);
+  if(cpfMode)idw.appendChild(el("p","note","Se a pessoa não souber o CPF, toque em \u201cNão sei o CPF\u201d e digite o nome completo."))}
+ var tu=fld("Turma",inp(adm.turma,"Ex.: Turma 1"));
+ var mo=fld("Momento da coleta",sel([["Início do curso","Início do curso"],["Fim do curso","Fim do curso"]],adm.momento));
+ var ac=fld("A pessoa respondeu com ajuda de acompanhante?",sel([["Não","Não, respondeu sem acompanhante"],["Sim","Sim, com ajuda de acompanhante"]],adm.acomp));
+ var er=el("div","err");app.appendChild(er);paintId();
+ var go=el("button","p","Começar as perguntas");
+ go.onclick=function(){
+  var cod=c.value.trim().toUpperCase();
+  if(!/^P\d{3,4}$/.test(cod)){er.textContent="Use o código no formato P001.";return}
+  if(R.some(function(r){return r.adm&&r.adm.cod===cod})){er.textContent="Este código já foi usado neste aparelho. Confira a lista.";return}
+  var cpf="",nome="";
+  if(cpfMode){if(!cpfOk(cpfIn.value)){er.textContent="CPF inválido. Confira os números ou toque em \u201cNão sei o CPF\u201d.";return}cpf=cpfIn.value}
+  else{nome=nmIn.value.trim().replace(/\s+/g," ");if(nome.split(" ").length<2){er.textContent="Digite o nome completo (nome e sobrenome).";return}}
+  if(!tu.value.trim()||!mo.value||!ac.value){er.textContent="Preencha todos os campos.";return}
+  adm={cod:cod,cpf:cpf,nome:nome,turma:tu.value.trim(),momento:mo.value,acomp:ac.value,versao:VERSAO,consent:consentTs||new Date().toISOString()};
+  idx=0;q()};
+ var row=el("div","row"),bk=el("button","","Voltar");bk.onclick=welcome;row.appendChild(bk);row.appendChild(go);app.appendChild(row);
+ focusTop();
+}
+var CONTATO="";/* opcional: ex. "Projeto Anima — e-mail ou telefone da equipe". Se ficar vazio, a linha de contato não aparece. */
+var consentTs="";
+function welcome(){
+ stopSpeech();app.textContent="";idx=-1;ans=[];consentTs="";
+ app.appendChild(el("h1","","Termo de Consentimento"));
+ app.appendChild(el("p","note","MONITOR: leia o termo abaixo em voz alta e pergunte se a pessoa concorda em participar."));
+ var t=el("div","intro");
+ function tp(h,x){var p=el("p","tm");p.appendChild(el("strong","",h));p.appendChild(document.createTextNode(x));t.appendChild(p)}
+ tp("Projeto ANIMA","Esta pesquisa faz parte do Projeto ANIMA (Análise de Informações para a Maturidade Ativa), uma ação de extensão do curso de Ciência de Dados e IA da Escola Politécnica e de Artes da PUC Goiás, em parceria com a UNATI. Ela quer entender como pessoas com 50 anos ou mais usam o celular e a internet e como se protegem de golpes e notícias falsas. Os resultados vão ajudar a criar ações para evitar golpes e para incluir os idosos no mundo digital.");
+ tp("O que vamos pedir","O(a) senhor(a) vai responder a perguntas sobre o uso do celular, golpes e o dia a dia. O monitor lê as perguntas e ajuda, se for preciso. Também vamos pedir o seu CPF (ou o seu nome, se não souber o CPF) apenas para identificar a sua participação.");
+ tp("Autorização","Ao concordar, o(a) senhor(a) autoriza o Projeto ANIMA a coletar e usar os seus dados pessoais e as suas respostas somente para realizar esta pesquisa, de acordo com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).");
+ tp("Sigilo","O CPF ou o nome ficam separados das respostas e só a equipe da pesquisa tem acesso. Os resultados poderão ser apresentados em eventos e trabalhos científicos e devolvidos à UNATI, sempre em conjunto, sem mostrar o nome de ninguém. Algumas perguntas tratam de assuntos pessoais, como renda e sentimentos; em várias delas o(a) senhor(a) pode escolher \u201cPrefiro não responder\u201d.");
+ tp("Participação voluntária","Participar é uma escolha sua. O(a) senhor(a) pode não aceitar, parar a qualquer momento ou pedir para apagar os seus dados, sem nenhum prejuízo para o(a) senhor(a). Não há custo nem pagamento. Os riscos são mínimos, como algum desconforto ao lembrar de situações passadas. O benefício é ajudar a proteger outros idosos.");
+ tp("Equipe e dúvidas","Equipe do projeto: Robson Rasmussen, Lucília Ribeiro e Roussian Gaioso (PUC Goiás)."+(CONTATO?" "+CONTATO:""));
+ app.appendChild(t);
+ app.appendChild(el("h1","","O(a) senhor(a) autoriza o Projeto ANIMA a coletar os seus dados para esta pesquisa e concorda em participar?"));
+ var row=el("div","row");
+ var no=el("button","","Não concordo");no.onclick=function(){
+  stopSpeech();app.textContent="";
+  app.appendChild(el("h1","","Tudo bem, muito obrigado!"));
+  app.appendChild(el("p","","Nenhum dado foi coletado. A sua decisão não causa nenhum prejuízo."));
+  var b=el("button","p","Voltar ao início");b.onclick=welcome;app.appendChild(b);focusTop()};
+ var yes=el("button","p","Concordo em participar");yes.onclick=function(){consentTs=new Date().toISOString();admin()};
+ row.appendChild(no);row.appendChild(yes);app.appendChild(row);
+ app.appendChild(el("p","cl","Como usar: leia a pergunta e as opções, a pessoa responde falando ou apontando o cartão, e você toca no cartão escolhido."));
+ var l=el("button","lnk","Painel da equipe ("+R.length+" respostas)");l.onclick=team;app.appendChild(l);
+ focusTop();narrate();
+}
+var IDADE_MIN=50,IDADE_MAX=120;
+function maskDate(v){var d=v.replace(/\D/g,"").slice(0,8);
+ if(d.length>4)return d.slice(0,2)+"/"+d.slice(2,4)+"/"+d.slice(4);
+ if(d.length>2)return d.slice(0,2)+"/"+d.slice(2);return d}
+function parseBr(v){var m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v||"");if(!m)return null;
+ var d=+m[1],mo=+m[2],y=+m[3],t=new Date(y,mo-1,d);
+ if(t.getFullYear()!==y||t.getMonth()!==mo-1||t.getDate()!==d)return null;return t}
+function idadeDe(t){var n=new Date(),a=n.getFullYear()-t.getFullYear();
+ if(n.getMonth()<t.getMonth()||(n.getMonth()===t.getMonth()&&n.getDate()<t.getDate()))a--;return a}
+function dateMsg(v){if(!v||v.length<10)return "";var t=parseBr(v);
+ if(!t)return "Data inválida. Use dia/mês/ano, por exemplo 25/03/1965.";
+ var a=idadeDe(t);if(a<IDADE_MIN)return "Esta pesquisa é para pessoas com "+IDADE_MIN+" anos ou mais.";
+ if(a>IDADE_MAX)return "Confira o ano de nascimento.";return ""}
+function isoDate(v){var t=parseBr(v);if(!t)return v||"";
+ return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")}
+function valid(z,a){
+ if(z.y==="t")return true;
+ if(z.y==="d")return !!a&&parseBr(a)!==null&&dateMsg(a)==="";
+ if(z.y==="n"){var n=+a;return a!==undefined&&a!==""&&n>=50&&n<=120}
+ if(z.y==="m")return a&&a.length>0;
+ return !!a;
+}
+function skip(z){
+ var nd=(ans[KI.p08_aparelhos]||[]).indexOf("nenhum")>-1,nv=ans[KI.p12_freq_internet]==="Nunca";
+ if(SKA.indexOf(z.k)>-1)return nd;
+ if(SKB.indexOf(z.k)>-1)return nd||nv;
+ return false}
+function step(i,d){i+=d;while(i>=0&&i<Q.length&&skip(Q[i]))i+=d;return i}
+function blockOf(i){var b=0;BL.forEach(function(x,n){if(KI[x.k]<=i)b=n});return b}
+function q(){
+ var z=Q[idx];app.textContent="";
+ var b=blockOf(idx),st=el("div","st");st.setAttribute("aria-hidden","true");
+ BL.forEach(function(x,n){st.appendChild(el("i",n<b?"d":n===b?"c":""))});app.appendChild(st);
+ app.appendChild(el("div","note","Etapa "+(b+1)+" de "+BL.length+": "+BL[b].n));
+ var p=el("div","prog");var pi=el("i");pi.style.width=((idx+1)/Q.length*100)+"%";p.appendChild(pi);app.appendChild(p);
+ if(z.i)app.appendChild(el("div","intro",z.i));
+ if(z.box){app.appendChild(el("div","note",z.box.tag));
+  var ph=el("div","phone");ph.appendChild(el("div","who",z.box.who));ph.appendChild(el("div","bub",z.box.msg));
+  if(z.box.img){var im=el("img");im.src=z.box.img;im.alt="";im.style.cssText="display:block;max-width:100%;max-height:420px;margin:0 auto 12px;border-radius:16px";ph.classList.add("sr");im.onerror=function(){im.remove();ph.classList.remove("sr")};app.appendChild(im)}
+  if(z.box.cap)app.appendChild(el("p","cap",z.box.cap));
+  app.appendChild(ph)}
+ if(z.h)app.appendChild(el("p","hd",z.h));
+ app.appendChild(el("h1","",z.t));
+ var last=step(idx,1)>=Q.length,nx=el("button","p",last?"Terminar":"Próxima"),er=el("div","err");
+ function ok(){nx.disabled=!valid(z,ans[idx])}
+ if(z.y==="m")app.appendChild(el("div","note","Pode marcar mais de uma."));
+ if(z.y==="n"){
+  var f=el("input");f.type="number";f.inputMode="numeric";f.min=50;f.max=120;f.setAttribute("aria-label",z.t);f.value=ans[idx]||"";
+  f.oninput=function(){ans[idx]=f.value;ok();er.textContent=(f.value&&!valid(z,f.value))?"Digite uma idade entre 50 e 120.":""};
+  app.appendChild(f);app.appendChild(el("span","note"," anos"));
+ }else if(z.y==="d"){
+  var fd=el("input");fd.type="text";fd.inputMode="numeric";fd.maxLength=10;fd.placeholder="dd/mm/aaaa";fd.autocomplete="off";fd.style.maxWidth="260px";
+  fd.setAttribute("aria-label",z.t);fd.value=ans[idx]||"";
+  fd.oninput=function(){fd.value=maskDate(fd.value);ans[idx]=fd.value;ok();er.textContent=dateMsg(fd.value)};
+  app.appendChild(fd);app.appendChild(el("p","note","Digite só os números: dia, mês e ano. Exemplo: 25/03/1965."));
+ }else if(z.y==="t"){
+  var a=el(z.short?"input":"textarea");if(z.short)a.type="text";a.value=ans[idx]||"";a.setAttribute("aria-label",z.t);
+  a.oninput=function(){ans[idx]=a.value};app.appendChild(a);
+ }else{
+  var g=el("div","opts");
+  z.o.forEach(function(o,oi){
+   var code=z.y==="m"?o[0]:o,lab=z.y==="m"?o[1]:o,ex=z.y==="m"&&o[2];
+   var ic=SHOWIC?((z.ic&&z.ic[oi])||(z.y==="m"?ICO[code]:LAB[lab])):null;
+   var bt=el("button","opt");
+   if(ic)bt.appendChild(el("span","ic",ic));bt.appendChild(el("span","",lab));
+   function on(){return z.y==="m"?(ans[idx]||[]).indexOf(code)>-1:ans[idx]===lab}
+   bt.repaint=function(){bt.classList.toggle("on",on());bt.setAttribute("aria-pressed",String(on()))};
+   bt.onclick=function(){
+    if(z.y==="m"){
+     var s=ans[idx]||[],k=s.indexOf(code);
+     if(k>-1)s.splice(k,1);else{
+      var exs=z.o.filter(function(x){return x[2]}).map(function(x){return x[0]});
+      s=ex?[code]:s.filter(function(c){return exs.indexOf(c)<0}).concat([code])}
+     ans[idx]=s;
+    }else ans[idx]=lab;
+    g.querySelectorAll(".opt").forEach(function(x){x.repaint()});ok()};
+   bt.repaint();g.appendChild(bt)});
+  app.appendChild(g);
+ }
+ app.appendChild(er);
+ var row=el("div","row");
+ var bk=el("button","",idx?"Voltar":"Início");bk.onclick=function(){var n=step(idx,-1);if(n>=0){idx=n;q()}else admin()};
+ nx.onclick=function(){var n=step(idx,1);if(n<Q.length){idx=n;q()}else done()};
+ row.appendChild(bk);row.appendChild(nx);app.appendChild(row);ok();focusTop();narrate();
+}
+function hasEp(){return /^https:/.test(ENDPOINT)}
+function vals(r){var m=r.adm||{},o=[r.dev,r.id,r.ts,m.cod||"",m.turma||"",m.momento||"",m.versao||"",m.acomp||"",m.consent||"",m.cpf||"",m.nome||""];Q.forEach(function(z,k){var x=r.a[k];
+ if(x==="__NA"){if(z.y==="m")z.o.forEach(function(){o.push("NA")});else o.push("NA");return}
+ if(z.y==="m")z.o.forEach(function(op){o.push((x||[]).indexOf(op[0])>-1?1:0)});else o.push(x==null?"":x)});return o}
+function sync(){
+ if(!hasEp())return syncDb();
+ return R.filter(function(r){return !r.s}).reduce(function(pr,r){return pr.then(function(){
+  var v=vals(r),o={chave:r.k};cols().forEach(function(c,i){o[c]=v[i]});
+  return fetch(ENDPOINT,{method:"POST",body:JSON.stringify(o)}).then(function(x){return x.json()}).then(function(j){if(j&&j.ok)r.s=1})
+ }).catch(function(){})},Promise.resolve()).then(function(){cloud=R.every(function(r){return r.s});save();return cloud});
+}
+function syncDb(){
+ return (window.claude?claude.use("db"):Promise.resolve(null)).then(function(db){
+  if(!db)throw 0;
+  return Promise.all(R.filter(function(r){return !r.s}).map(function(r){
+   return db.collection("respostas").doc(r.k).set({dev:r.dev,id:r.id,ts:r.ts,r:JSON.stringify(r.a),m:JSON.stringify(r.adm||{})}).then(function(){r.s=1})
+  })).then(function(){cloud=R.every(function(r){return r.s});save();return cloud});
+ }).catch(function(){cloud=false;save();return false});
+}
+function done(){stopSpeech();
+ var a=ans.slice();Q.forEach(function(z,k){if(skip(z))a[k]="__NA";else if(z.y==="d")a[k]=isoDate(a[k])});
+ R.push({k:dev+"-"+Date.now().toString(36),dev:dev,id:R.length+1,ts:new Date().toISOString(),a:a,s:0,adm:Object.assign({},adm)});lastCod=adm.cod;saveAdm();save();
+ app.textContent="";
+ app.appendChild(el("h1","","Muito obrigado pela sua participação!"));
+ var m=el("p","note","Salvando…");app.appendChild(m);
+ var b=el("button","p","Próxima pessoa");b.onclick=welcome;app.appendChild(b);
+ sync().then(function(ok){m.textContent=ok?"✓ Resposta enviada para a planilha central.":"Resposta guardada neste aparelho. Baixe o CSV no painel da equipe."});
+ focusTop();
+}
+function cols(){
+ var h=["aparelho","id","data_hora","codigo_participante","turma","momento","versao_instrumento","acompanhante","consentimento_data_hora","cpf","nome"];
+ Q.forEach(function(z){if(z.y==="m")z.o.forEach(function(o){h.push(z.k+"_"+o[0])});else h.push(z.k)});return h}
+function csv(list){
+ var rows=list.map(vals);
+ return [cols()].concat(rows).map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(",")}).join("\n");
+}
+function team(){
+ app.textContent="";
+ var pend=R.filter(function(r){return !r.s}).length;
+ app.appendChild(el("h1","","Painel da equipe"));
+ app.appendChild(el("p","","Respostas neste aparelho: "+R.length+" (aguardando envio: "+pend+")"));
+ app.appendChild(el("p","note","Código deste aparelho (diferente em cada tablet/celular, ex.: A1, A2, B1):"));
+ var f=el("input");f.type="text";f.value=dev;f.maxLength=8;f.oninput=function(){dev=f.value||"A1";try{localStorage.setItem("dev",dev)}catch(e){}};app.appendChild(f);
+ var msg=el("p","note","");
+ function dl(name,text){
+  (window.claude?claude.use("downloads"):Promise.resolve(null)).then(function(d){if(!d){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\uFEFF"+text],{type:"text/csv;charset=utf-8"}));a.download=name;document.body.appendChild(a);a.click();a.remove();return}return d.save({filename:name,data:text})})
+  .catch(function(){var t=el("textarea");t.value=text;msg.textContent="Não foi possível baixar. Copie o texto abaixo e cole em uma planilha:";app.appendChild(t)})}
+ var d1=el("button","p","Baixar CSV deste aparelho");d1.style.marginTop="14px";d1.onclick=function(){dl("respostas-"+dev+".csv",csv(R))};
+ var d2=el("button","","Baixar CSV de TODOS os aparelhos (central)");d2.style.marginTop="10px";
+ d2.onclick=function(){
+  if(hasEp()){fetch(ENDPOINT+"?csv=1").then(function(x){return x.text()}).then(function(tx){msg.textContent="Arquivo gerado com todas as respostas.";dl("respostas-todas.csv",tx)}).catch(function(){msg.textContent="Não foi possível acessar a planilha central."});return}
+  claude.use("db").then(function(db){if(!db)throw 0;return db.collection("respostas").get()}).then(function(s){
+   var list=s.docs.map(function(d){var x=d.data();return{dev:x.dev,id:x.id,ts:x.ts,a:JSON.parse(x.r),adm:JSON.parse(x.m||"{}")}});
+   list.sort(function(a,b){return a.ts<b.ts?-1:1});msg.textContent=list.length+" respostas na central.";dl("respostas-todas.csv",csv(list))
+  }).catch(function(){msg.textContent="Central indisponível: abra o site logado no Claude com acesso de colaborador."})};
+ var d3=el("button","","Tentar enviar pendentes agora");d3.style.marginTop="10px";d3.onclick=function(){sync().then(team)};
+ [d1,d2,d3].forEach(function(x){app.appendChild(x)});app.appendChild(msg);
+ var b=el("button","","Voltar");b.style.marginTop="14px";b.onclick=welcome;app.appendChild(b);
+}
+welcome();sync();
+</script>
+</body>
+</html>
