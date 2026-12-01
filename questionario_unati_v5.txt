@@ -1,0 +1,167 @@
+QUESTIONÁRIO - USO DO CELULAR, INTERNET E SEGURANÇA DIGITAL (UNATI GOIÁS) - v5.0
+(Espelho exato do questionário digital em Questionario-Unati/index.html)
+
+--------------------------------------------------------------------------------
+ETAPA 1 - CONSENTIMENTO
+Esta avaliação nos ajuda a melhorar as oficinas e as atividades do Programa de Gerontologia Social.
+Você pode avaliar cada oficina que frequenta uma vez neste semestre. A avaliação geral do programa será respondida apenas uma vez.
+A PUC Goiás solicita seu consentimento para tratar seu CPF, nome e telefone de contato, além das suas respostas, para identificar avaliações repetidas, organizar os resultados e avaliar o programa. O CPF será transformado em um identificador protegido antes de ser salvo na planilha.
+( ) Li e concordo. Continuar   ( ) Não concordo
+--------------------------------------------------------------------------------
+IDENTIFICAÇÃO DO PARTICIPANTE
+Nome completo: _______________________________________________________________
+Telefone de contato (com DDD) (opcional): (___) _________-_______
+CPF do participante: ___.___.___-___  (protegido via HMAC-SHA-256)
+Turma: __________________________   Data: ___/___/2026   Versão: v5
+Momento da coleta: ( ) Início do curso   ( ) Fim do curso
+A pessoa respondeu com ajuda de acompanhante?
+( ) Não, respondeu sem acompanhante   ( ) Sim, com ajuda de acompanhante
+--------------------------------------------------------------------------------
+
+
+BLOCO 1 - SOBRE VOCÊ
+
+1. Qual é a sua data de nascimento?
+___/___/______  (Exemplo: 26/08/1960)
+
+2. Qual é o seu sexo?
+( ) Feminino
+( ) Masculino
+
+3. Qual é o seu estado civil?
+( ) Casada(o) ou união estável
+( ) Viúva(o)
+( ) Separada(o) ou divorciada(o)
+( ) Solteira(o)
+
+4. Qual é a sua escolaridade?
+( ) Não estudei
+( ) Ensino Fundamental incompleto
+( ) Ensino Fundamental completo
+( ) Ensino Médio incompleto
+( ) Ensino Médio completo
+( ) Ensino Superior incompleto
+( ) Ensino Superior completo
+( ) Pós-graduação
+
+
+BLOCO 2 - USO DA INTERNET E EQUIPAMENTOS (PNAD CONTÍNUA TIC / IBGE)
+
+5. Nos últimos três meses, por quais equipamentos você utilizou a internet? (pode marcar mais de uma)
+[ ] Celular
+[ ] Computador ou notebook
+[ ] Tablet
+[ ] Televisão
+[ ] Outro equipamento
+[ ] Não utilizei a internet nos últimos três meses
+
++------------------------------------------------------------------------------+
+| REGRA DE SALTO AUTOMÁTICA NO APP:                                            |
+| - Se marcou um ou mais equipamentos: PULA a Questão 6 e vai para a 7.        |
+| - Se marcou "Não utilizei a internet nos últimos três meses": responde a 6   |
+|   e PULA direto para a Questão 13 (Bloco 4).                                 |
++------------------------------------------------------------------------------+
+
+6. Qual foi o principal motivo de não ter utilizado a internet nos últimos três meses?
+( ) Não sabia usar a internet
+( ) Falta de interesse ou não sentiu necessidade
+( ) Serviço de acesso à internet era caro
+( ) Equipamento necessário (celular, computador etc.) era caro
+( ) Preocupação com segurança ou privacidade
+( ) Serviço de acesso à internet não estava disponível no local onde mora
+( ) Outro motivo
+
+>>> Após responder a Questão 6, PULA direto para a Questão 13 (Bloco 4). <<<
+
+7. Nos últimos três meses, com que frequência você utilizou a internet?
+( ) Todos os dias
+( ) 5 ou 6 vezes por semana
+( ) De 1 a 4 vezes por semana
+( ) Pelo menos 1 vez por mês (mas não toda semana)
+( ) Menos de 1 vez por mês
+
+8. Nos últimos três meses, para quais finalidades você utilizou a internet? (pode marcar mais de uma)
+[ ] Enviar ou receber mensagens
+[ ] Conversar por chamadas de voz ou vídeo
+[ ] Usar redes sociais
+[ ] Assistir a vídeos, séries e filmes
+[ ] Ouvir músicas, rádio ou podcasts
+[ ] Ler notícias, livros ou revistas
+[ ] Usar banco, pagar contas ou fazer Pix
+[ ] Fazer compras
+[ ] Usar serviços públicos
+[ ] Enviar ou receber e-mail
+[ ] Jogar
+
+
+BLOCO 3 - AUTONOMIA E PERCEPÇÃO DE EVOLUÇÃO
+
+9. Quando precisa usar uma senha importante no celular (como banco, Gov.br ou e-mail), como você costuma fazer?
+( ) Lembro ou consulto minhas anotações
+( ) Peço ajuda a um familiar para lembrar
+( ) Outra pessoa guarda essas senhas por mim
+( ) Não uso aplicativos que pedem senha
+
+10. Quando precisa realizar uma operação bancária ou comprar online, você:
+( ) Faço tudo sozinha(o)
+( ) Faço, mas peço para alguém conferir
+( ) Outra pessoa faz por mim
+( ) Não faço esse tipo de coisa
+
+11a. Quando o curso começou, como você avaliava sua capacidade de usar o celular sem ajuda?
+( ) Não conseguia
+( ) Conseguia com dificuldade
+( ) Conseguia sozinha(o)
+
+11b. E hoje (ao final do curso), como você avalia sua capacidade de usar o celular sem ajuda?
+( ) Não consigo
+( ) Consigo com dificuldade
+( ) Consigo sozinha(o)
+
+12. Se em um grupo do WhatsApp você recebesse a mensagem abaixo:
+*mensagem_carrefour.jpg*
+Qual seria sua reação mais provável?
+( ) Abriria o link
+( ) Ficaria em dúvida e não clicaria de imediato
+( ) Confirmaria com a loja antes de clicar
+( ) Não abriria o link
+
+
+BLOCO 4 - PESSOAS QUE AJUDAM VOCÊ
+
+13. Quando tem uma dúvida ou problema com qualquer tecnologia, a quem você pede ajuda primeiro?
+( ) Filhos, netos ou outros familiares
+( ) Amigos ou vizinhos
+( ) Professores
+( ) Resolvo sozinha(o)
+( ) Não tenho a quem pedir ajuda
+
+
+BLOCO 5 - EXPERIÊNCIAS COM GOLPES
+
+Aviso: Hoje em dia, quase todo mundo recebe ligações ou mensagens de tentativa de golpe — isso acontece com pessoas de todas as idades e escolaridades. Responda com tranquilidade o que já aconteceu com você.
+
+14. Nos últimos 12 meses, alguém tentou aplicar um golpe em você por telefone, WhatsApp ou internet?
+Mesmo que você tenha percebido e não tenha caído.
+( ) Não
+( ) Sim, 1 ou 2 vezes
+( ) Sim, várias vezes (3 ou mais)
+( ) Não sei dizer
+
+15. Alguma vez você chegou a cair em um golpe por telefone, WhatsApp ou internet?
+Por exemplo: perder dinheiro, fazer Pix/boleto falso, pagar por compra que não chegou, passar dados/senhas ou ter o WhatsApp/cartão clonado.
+( ) Não, nunca caí em golpe
+( ) Sim, 1 vez
+( ) Sim, mais de 1 vez
+
+
+BLOCO 6 - RENDA FAMILIAR
+
+16. Qual é a renda mensal aproximada da sua casa?
+( ) Até 1 salário mínimo (até R$ 1.621)
+( ) De 1 a 3 salários mínimos (R$ 1.622 a R$ 4.863)
+( ) De 3 a 5 salários mínimos (R$ 4.864 a R$ 8.105)
+( ) Mais de 5 salários mínimos (acima de R$ 8.105)
+
+
+Muito obrigado pela sua participação!
