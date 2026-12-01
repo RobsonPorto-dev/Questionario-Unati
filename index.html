@@ -94,65 +94,36 @@ function N(k,t,x){Q.push(Object.assign({k:k,t:t,y:"n"},x))}
 function T(k,t,x){Q.push(Object.assign({k:k,t:t,y:"t"},x))}
 function D(k,t,x){Q.push(Object.assign({k:k,t:t,y:"d"},x))}
 var SDN=["Consigo sozinho(a)","Consigo com dificuldade","Não consigo"],NAF=["Nunca","Algumas vezes","Muitas vezes"];
-/* BLOCO 1 */
+/* BLOCO 1 - SOBRE VOCÊ */
 D("p01_data_nascimento","Qual é a sua data de nascimento?");
 S("p02_sexo","Qual é o seu sexo?",["Feminino","Masculino"]);
-S("p03_cor_raca","Qual é a sua cor ou raça?",["Branca","Parda","Preta","Amarela","Indígena"]);
-S("p04_estado_civil","Qual é o seu estado civil?",["Casado(a) ou união estável","Viúvo(a)","Separado(a) ou divorciado(a)","Solteiro(a)"]);
-S("p05_escolaridade","Até que série ou nível você estudou? (marque o mais alto que você terminou)",["Não estudei ou Ensino Fundamental incompleto","Ensino Fundamental completo (até 8ª série / 9º ano)","Ensino Médio completo (2º grau)","Ensino Superior completo (faculdade)","Pós-graduação (especialização, mestrado ou doutorado)"]);
-S("p06_trabalho","Sobre trabalho e aposentadoria, qual frase combina com você?",["Aposentado(a), não trabalho atualmente","Aposentado(a), mas continuo trabalhando","Trabalho atualmente (ainda não sou aposentado(a))"]);
-T("p06b_profissao","Em que você trabalha, ou trabalhou na maior parte da vida?",{short:1});
-/* BLOCO 2 */
-M("p08_aparelhos","Quais destes aparelhos você usa para entrar na internet?",[["celular","Celular (smartphone)"],["computador","Computador ou notebook"],["tablet","Tablet"],["smart_tv","TV com internet (Smart TV)"],["nenhum","Não uso nenhum aparelho com internet",1]]);
-S("p09_acesso_internet","Na maioria das vezes, como você entra na internet?",["Pelo Wi-Fi de casa","Pela internet do chip do celular (dados móveis)","Pelos dois (Wi-Fi e internet do chip)","Não tenho internet / Não sei dizer"]);
-S("p10_aparelho_proprio","O aparelho que você mais usa é de quem?",["Só meu","Dividido com outra pessoa da casa","Não tenho aparelho próprio"]);
-S("p11_autonomia","Quando quer usar o celular ou a internet, você consegue na hora?",["Sim, uso a hora que quero, sozinho(a)","Sim, mas às vezes preciso pedir ajuda para alguém","Só uso quando outra pessoa me ajuda ou empresta"]);
-/* BLOCO 3 */
-S("p12_freq_internet","Quantas vezes você usa a internet?",["Todos os dias","Alguns dias na semana","De vez em quando","Nunca"]);
-S("p13_tempo_smartphone","Faz quanto tempo que você usa celular com internet (smartphone)?",["Não uso","Menos de 1 ano","De 1 a 5 anos","Mais de 5 anos"]);
-M("p14_usos","Para que você mais usa o celular ou a internet?",[["whatsapp","Conversar no WhatsApp (mensagens, áudios ou chamadas)"],["redes","Ver redes sociais (Facebook, Instagram, TikTok)"],["videos","Assistir vídeos, filmes ou novelas (YouTube, Netflix etc.)"],["banco_pix","Usar aplicativo de banco, pagar contas ou fazer Pix"],["compras","Fazer compras pela internet"],["saude","Marcar consultas ou buscar informações sobre saúde"],["noticias","Ler notícias"]]);
-S("p15a_instalar_app","Você consegue colocar um aplicativo novo no celular?",SDN);
-S("p15b_saude_confiavel","Você consegue achar informações de saúde confiáveis na internet?",SDN);
-S("p15c_checar_noticia","Você consegue descobrir se uma notícia do WhatsApp é verdadeira?",SDN);
-S("p15d_senha_protecao","Você consegue criar uma senha forte ou ligar a proteção extra?",SDN);
-/* BLOCO 4 */
-M("p16_dificuldades","Ao usar o celular, você sente alguma destas dificuldades?",[["letra_pequena","Letras muito pequenas para ler"],["botao_pequeno","Botões pequenos difíceis de apertar"],["visao_audicao","Cansaço nos olhos ou dificuldade para ouvir"],["esquece_senha","Esqueço senhas ou os passos para fazer as coisas"],["nenhuma","Não sinto nenhuma dessas dificuldades",1]],{i:"Quase todo mundo recebe mensagens estranhas, de qualquer idade."});
-S("p17_pagamentos","Quando precisa pagar uma conta, fazer Pix ou resolver algo importante pelo celular, você:",["Faz tudo sozinho(a)","Faz, mas pede para alguém conferir","Pede para um familiar ou outra pessoa fazer por você","Não faço esse tipo de coisa pelo celular"]);
-S("p18_numero_desconhecido","Quando o telefone toca e é um número que você não conhece, o que você faz?",["Atendo sempre e converso","Atendo, mas desligo se for oferta ou cobrança","Não atendo (deixo tocar ou bloqueio)"]);
-S("p19_links","Com que frequência você abre links de promoção, sorteio ou cupom que chegam sem você ter pedido?",["Nunca","Poucas vezes","Algumas vezes","Muitas vezes"]);
-S("p20a_exemplo_a","O que o(a) senhor(a) faria primeiro nessa situação?",["Clicaria no link na hora para resolver logo","Ligaria para o número que veio escrito na própria mensagem","Não clicaria e ligaria para o telefone oficial do banco/INSS (ou iria até a agência)","Mostraria para um familiar ou pessoa de confiança antes de fazer qualquer coisa","Apagaria a mensagem e ignoraria"],{box:{tag:"Exemplo A",img:"exemplo-a.jpg",cap:"Veja a cena: um senhor está em casa quando recebe, no celular, uma mensagem de um número que ele não conhece. A mensagem diz que o benefício ou a conta bancária dele será bloqueado hoje, às 18 horas, e pede que ele clique em um link ou ligue para um telefone. Ele fica assustado e com pressa.",who:"Número desconhecido (com foto/logo de banco ou INSS)",msg:"AVISO URGENTE: Seu benefício ou conta bancária será bloqueado HOJE às 18h por falta de recadastramento. Regularize agora em: bit.ly/regularizar-hoje ou ligue 0800-XXX-XXXX."},ic:["🖱️","📞","🏦","👨‍👩‍👧","🗑️"]});
-S("p20b_exemplo_b","Na sua opinião, essa mensagem é:",["Provavelmente verdadeira","Provavelmente golpe / falsa","Não sei dizer"],{box:{tag:"Exemplo B",img:"exemplo-b.jpg",cap:"Veja a cena: uma pessoa está em casa quando recebe, no WhatsApp, uma mensagem de um número novo, com a foto de um parente. A mensagem diz que a pessoa trocou de número e pede um Pix urgente para pagar uma conta. Ela fica na dúvida. Leia a mensagem com atenção.",who:"WhatsApp: número novo (com foto de um familiar)",msg:"Oi, troquei de número! Salva esse novo. Estou precisando pagar uma conta urgente e o aplicativo do meu banco travou, consegue fazer um Pix para mim agora? Mais tarde eu te devolvo!"},ic:["✅","🚨","❓"]});
-/* BLOCO 5 */
-S("p21_mora_com","Com quem você mora?",["Moro sozinho(a)","Com marido/esposa ou companheiro(a)","Com filhos, netos ou outros parentes","Outro (residência coletiva, amigos etc.)"]);
-S("p22_ajuda_celular","Quando tem dúvida ou problema no celular, a quem você pede ajuda primeiro?",["Filhos, netos ou outros familiares","Amigos, colegas da UNATI ou vizinhos","Professores, loja ou técnico de celular","Resolvo sozinho(a)","Não tenho a quem pedir ajuda"]);
-S("p23_consulta_antes","Antes de fazer um pagamento alto, um empréstimo ou uma transferência, você conversa com alguém de confiança?",["Sempre","Às vezes","Nunca (decido sozinho(a))"]);
-/* BLOCO 6 */
-M("p24_meios_golpe","Por onde já chegaram até você mensagens ou ligações suspeitas de golpe?",[["ligacao","Ligação telefônica"],["whatsapp","WhatsApp"],["sms","SMS (mensagem de texto)"],["rede_social","Facebook ou Instagram"],["email","E-mail"],["carta","Carta ou correspondência"],["nunca","Nunca recebi",1]],{i:"Quase todo mundo recebe mensagens falsas, de qualquer idade."});
-S("p25_tentativa_12m","Nos últimos 12 meses, alguém tentou dar um golpe em você por telefone, WhatsApp ou internet?",["Não","Sim, 1 ou 2 vezes","Sim, várias vezes (3 ou mais)"]);
-M("p26_situacoes","Alguma destas coisas já aconteceu com você?",[["compra_nao_chegou","Comprei algo pela internet e o produto não chegou (ou veio diferente)"],["pix_falso_parente","Enviei dinheiro/Pix para alguém que fingiu ser parente ou conhecido"],["passou_dados","Passei dados ou senha para alguém que fingiu ser do banco, INSS ou loja"],["clonagem","Clonaram meu cartão ou invadiram meu WhatsApp / rede social"],["boleto_premio","Paguei boleto falso ou caí em promessa de prêmio / investimento"],["outro","Sofri outro tipo de golpe"],["nenhuma","Nenhuma dessas situações aconteceu comigo",1]]);
-S("p27_perdeu_dinheiro","Você já perdeu dinheiro por causa de golpe pelo celular ou pela internet?",["Não, nunca perdi dinheiro","Sim, 1 vez","Sim, mais de 1 vez"]);
-M("p28_depois","Depois de um golpe, o que você fez? Se nunca aconteceu, o que você faria?",[["contou","Contei (ou contaria) para familiares ou amigos próximos"],["procurou_orgao","Procurei (ou procuraria) o banco, a polícia ou o Procon"],["sozinho","Bloqueei o contato e resolvi sozinho(a), sem contar para ninguém"],["vergonha","Não contei (ou não contaria) para ninguém por vergonha ou medo de bronca/censura"],["sem_saber","Não soube (ou não saberia) a quem recorrer"]]);
-S("p29_fake_news","Você já acreditou ou repassou uma notícia e depois descobriu que era falsa (fake news)?",["Nunca","Sim, 1 ou 2 vezes","Sim, várias vezes","Não sei dizer"]);
-/* BLOCO 7 */
-S("p30a_falta_companhia","Você sente falta de companhia?",NAF);
-S("p30b_isolamento","Você se sente isolado(a), longe das outras pessoas?",NAF);
-S("p30c_excluido","Você se sente deixado(a) de lado ou excluído(a)?",NAF);
-S("p31_triste","Nas últimas semanas, você tem se sentido triste, desanimado(a) ou sem energia para fazer as coisas?",["Não","Poucas vezes","Frequentemente"]);
-S("p32_reacao_oferta","Quando alguém que você não conhece oferece algo bom demais, conta uma história comovente ou avisa de um prêmio, qual é a sua primeira reação?",["Desconfio logo e não dou atenção","Fico curioso(a) ou na dúvida e checo/pergunto antes","Costumo achar que pode ser verdade de primeira"]);
-S("p33a_imprevisto_2000","Se aparecesse uma despesa inesperada de R$ 2.000, seria fácil conseguir esse valor em até 30 dias?",["Conseguiria com facilidade","Conseguiria com dificuldade","Não conseguiria"]);
-S("p33b_investimento_arriscado","Você arriscaria parte do seu dinheiro numa proposta que promete muito lucro, e rápido?",["Com certeza não","Talvez, dependendo da proposta","Sim, arriscaria"]);
-S("p33c_apostas","Com que frequência você joga na loteria, raspadinha, bingo ou aposta pelo celular?",["Nunca","De vez em quando","Toda semana"]);
-/* BLOCO 8 */
-T("p34_relato","Se quiser, conte alguma experiência sua ou de alguém próximo com golpes ou mensagens suspeitas.");
-S("p35_renda","Mais ou menos, quanto entra por mês na sua casa? (some o que todos que moram com você ganham)",["Até 1 salário mínimo (até R$ 1.621)","De 1 a 3 salários mínimos (R$ 1.622 a R$ 4.863)","De 3 a 5 salários mínimos (R$ 4.864 a R$ 8.105)","Mais de 5 salários mínimos (acima de R$ 8.105)"]);
+S("p03_estado_civil","Qual é o seu estado civil?",["Casado(a) ou união estável","Viúvo(a)","Separado(a) ou divorciado(a)","Solteiro(a)"]);
+S("p04_escolaridade","Qual é a sua escolaridade?",["Não estudei","Ensino Fundamental incompleto","Ensino Fundamental completo (até 8ª série / 9º ano)","Ensino Médio incompleto","Ensino Médio completo","Ensino Superior incompleto","Ensino Superior completo","Pós-graduação"]);
+/* BLOCO 2 - USO DA INTERNET E EQUIPAMENTOS (PNAD CONTÍNUA TIC / IBGE) */
+M("p05_equipamentos","Nos últimos três meses, por quais equipamentos você utilizou a internet (em qualquer local)?",[["celular","Telefone móvel celular (smartphone)"],["computador","Microcomputador (computador de mesa ou notebook)"],["tablet","Tablet"],["smart_tv","Televisão (Smart TV)"],["outro","Outro equipamento (relógio inteligente, videogame etc.)"],["nenhum","Não utilizei a internet nos últimos três meses",1]]);
+S("p06_motivo_nao_uso","Qual foi o principal motivo de não ter utilizado a internet nos últimos três meses?",["Não sabia usar a internet","Falta de interesse ou não sentiu necessidade","Serviço de acesso à internet era caro","Equipamento necessário (celular, computador etc.) era caro","Preocupação com segurança ou privacidade","Serviço de acesso à internet não estava disponível no local onde mora","Outro motivo"]);
+S("p07_freq_internet","Nos últimos três meses, com que frequência você utilizou a internet?",["Todos os dias","5 ou 6 vezes por semana","De 1 a 4 vezes por semana","Pelo menos 1 vez por mês (mas não toda semana)","Menos de 1 vez por mês"]);
+M("p08_finalidades","Nos últimos três meses, para quais finalidades você utilizou a internet?",[["mensagens","Enviar ou receber mensagens de texto, voz ou imagens por aplicativos (ex.: WhatsApp, Telegram)"],["chamadas","Conversar por chamadas de voz ou vídeo"],["redes","Usar redes sociais (ex.: Facebook, Instagram, TikTok)"],["videos","Assistir a vídeos, inclusive programas, séries e filmes (ex.: YouTube, Netflix)"],["musicas","Ouvir músicas, rádio ou podcasts"],["leitura","Ler jornais, notícias, livros ou revistas pela internet"],["bancos","Acessar bancos ou outras instituições financeiras (ex.: pagar contas, fazer Pix)"],["compras","Comprar ou encomendar bens ou serviços pela internet"],["servicos_publicos","Usar algum serviço público pela internet (ex.: Gov.br, SUS, INSS)"],["email","Enviar ou receber e-mail (correio eletrônico)"],["jogos","Jogar (pelo celular, computador ou videogame)"]]);
+/* BLOCO 3 - AUTONOMIA E PERCEPÇÃO DE EVOLUÇÃO */
+S("p09_senhas","Quando precisa usar uma senha importante no celular (como banco, Gov.br, e-mail ou WhatsApp), como você costuma fazer?",["Lembro ou consulto minhas anotações e digito sozinho(a)","Peço ajuda para um familiar lembrar ou digitar para mim","Outra pessoa guarda e gerencia essas senhas por mim","Não uso aplicativos que pedem senha"]);
+S("p10_pagamentos","Quando precisa pagar uma conta, fazer Pix ou fazer uma compra online, você:",["Faz tudo sozinho(a)","Faz, mas pede para alguém conferir o que está fazendo","Outra pessoa faz por você","Não faço esse tipo de coisa pelo celular"]);
+S("p11a_autonomia_inicio","Quando o curso começou, como você avaliava sua capacidade de usar o celular sem ajuda?",["Não conseguia","Conseguia com dificuldade","Conseguia sozinho(a)"]);
+S("p11b_autonomia_hoje","E hoje (ao final do curso), como você avalia sua capacidade de usar o celular sem ajuda?",["Não consigo","Consigo com dificuldade","Consigo sozinho(a)"]);
+S("p12_mensagem_carrefour","Qual seria sua reação mais provável?",["Abriria o link para ver como funciona e, se parecer sério, faria o cadastro","Perguntaria no grupo se mais alguém já conseguiu receber o vale antes de abrir","Procuraria no site oficial ou perguntaria pessoalmente na loja antes de clicar","Não abriria o link e seguiria para as outras mensagens"],{box:{tag:"Situação no WhatsApp",img:"mensagem_carrefour.jpg",cap:"Se em um grupo do WhatsApp você recebesse a mensagem abaixo:",who:"Grupo do WhatsApp",msg:"Mensagem encaminhada em grupo do WhatsApp com link de promoção."}});
+/* BLOCO 4 - PESSOAS QUE AJUDAM VOCÊ */
+S("p13_ajuda_celular","Quando tem uma dúvida ou problema no celular (ou com tecnologia), a quem você pede ajuda primeiro?",["Filhos, netos ou outros familiares","Amigos ou vizinhos","Professores","Resolvo sozinho(a)","Não tenho a quem pedir ajuda"]);
+/* BLOCO 5 - EXPERIÊNCIAS COM GOLPES */
+S("p14_tentativa_golpe_12m","Nos últimos 12 meses, alguém tentou aplicar um golpe em você por telefone, WhatsApp ou internet?",["Não","Sim, 1 ou 2 vezes","Sim, várias vezes (3 ou mais)","Não sei dizer"],{i:"Hoje em dia, quase todo mundo recebe ligações ou mensagens de tentativa de golpe — isso acontece com pessoas de todas as idades e escolaridades. Responda com tranquilidade o que já aconteceu com você.",sub:"Mesmo que você tenha percebido e não tenha caído."});
+S("p15_vitimizacao_golpe","Alguma vez você chegou a cair em um golpe por telefone, WhatsApp ou internet?",["Não, nunca caí em golpe","Sim, 1 vez","Sim, mais de 1 vez"],{sub:"Por exemplo: perder dinheiro, fazer Pix/boleto falso, pagar por compra que não chegou, passar dados/senhas ou ter o WhatsApp/cartão clonado."});
+/* BLOCO 6 - RENDA FAMILIAR */
+S("p16_renda","Qual é a renda mensal aproximada da sua casa (somando todas as pessoas que moram com você)?",["Até 1 salário mínimo (até R$ 1.621)","De 1 a 3 salários mínimos (R$ 1.622 a R$ 4.863)","De 3 a 5 salários mínimos (R$ 4.864 a R$ 8.105)","Mais de 5 salários mínimos (acima de R$ 8.105)"]);
 /* ===== FIM DAS PERGUNTAS ===== */
 
-var ICO={celular:"📱",computador:"💻",tablet:"📟",smart_tv:"📺",nenhum:"🚫",whatsapp:"💬",redes:"👍",videos:"▶️",banco_pix:"🏦",compras:"🛒",saude:"🩺",noticias:"📰",letra_pequena:"🔎",botao_pequeno:"👆",visao_audicao:"👂",esquece_senha:"🔑",nenhuma:"✅",ligacao:"📞",sms:"✉️",rede_social:"👥",email:"📧",carta:"📮",nunca:"✅",compra_nao_chegou:"📦",pix_falso_parente:"💸",passou_dados:"🪪",clonagem:"🕵️",boleto_premio:"🎁",outro:"❓"};
-var LAB={"Consigo sozinho(a)":"🟢","Consigo com dificuldade":"🟡","Não consigo":"🔴","Feminino":"👩","Masculino":"👨","Nunca":"⚪","Às vezes":"🟡","Frequentemente":"🔴"};
+var ICO={celular:"📱",computador:"💻",tablet:"📟",smart_tv:"📺",outro:"⌚",nenhum:"🚫",mensagens:"💬",chamadas:"📞",redes:"👍",videos:"▶️",musicas:"🎵",leitura:"📰",bancos:"🏦",compras:"🛒",servicos_publicos:"🩺",email:"📧",jogos:"🎮"};
+var LAB={"Consigo sozinho(a)":"🟢","Consigo com dificuldade":"🟡","Não consigo":"🔴","Conseguia sozinho(a)":"🟢","Conseguia com dificuldade":"🟡","Não conseguia":"🔴","Feminino":"👩","Masculino":"👨"};
 var KI={};Q.forEach(function(z,i){KI[z.k]=i});
-var SKA=["p09_acesso_internet","p10_aparelho_proprio","p11_autonomia","p12_freq_internet"];
-var SKB=["p13_tempo_smartphone","p14_usos","p15a_instalar_app","p15b_saude_confiavel","p15c_checar_noticia","p15d_senha_protecao","p16_dificuldades","p17_pagamentos","p19_links","p20a_exemplo_a","p20b_exemplo_b"];
-var BL=[{k:"p01_data_nascimento",n:"Sobre você"},{k:"p08_aparelhos",n:"Acesso"},{k:"p12_freq_internet",n:"O que você faz"},{k:"p16_dificuldades",n:"Situações"},{k:"p21_mora_com",n:"Quem ajuda"},{k:"p24_meios_golpe",n:"Golpes"},{k:"p30a_falta_companhia",n:"Bem-estar"},{k:"p34_relato",n:"Para finalizar"}];
+var SK_USO=["p07_freq_internet","p08_finalidades","p09_senhas","p10_pagamentos","p11a_autonomia_inicio","p11b_autonomia_hoje","p12_mensagem_carrefour"];
+var BL=[{k:"p01_data_nascimento",n:"Sobre você"},{k:"p05_equipamentos",n:"Uso da internet"},{k:"p09_senhas",n:"Autonomia"},{k:"p13_ajuda_celular",n:"Quem ajuda"},{k:"p14_tentativa_golpe_12m",n:"Golpes"},{k:"p16_renda",n:"Renda familiar"}];
 var ENDPOINT="https://script.google.com/macros/s/AKfycbywuZGQc03vUBD7bFuZc69tH3aDmAIiWW70gAFUovolbaTpzSdDUoa0vZnqjVwswd2G/exec";
 var SHOWIC=false;var cloud=false;
 var app=document.getElementById("app"),root=document.documentElement,fs=22,idx=-1,ans=[],R=[],dev="A1";
@@ -167,13 +138,13 @@ var narr=false;try{narr=localStorage.getItem("narr")==="1"}catch(e){}
 function stopSpeech(){if(window.speechSynthesis)speechSynthesis.cancel()}
 function narrate(){
  if(!narr||!window.speechSynthesis)return;stopSpeech();
- app.querySelectorAll(".intro,.cap,.cs,.phone .bub,.hd,h1,.opt").forEach(function(x){
+ app.querySelectorAll(".intro,.cap,.cs,.phone .bub,.hd,h1,.sub,.opt").forEach(function(x){
   var u=new SpeechSynthesisUtterance(x.innerText);u.lang="pt-BR";u.rate=.9;speechSynthesis.speak(u)})}
 function paintNarr(){var b=document.getElementById("sp");b.textContent="Narrador: "+(narr?"ligado":"desligado");b.setAttribute("aria-pressed",String(narr))}
 document.getElementById("sp").onclick=function(){narr=!narr;try{localStorage.setItem("narr",narr?"1":"0")}catch(e){}paintNarr();if(narr)narrate();else stopSpeech()};
 paintNarr();
 function focusTop(){var h=app.querySelector("h1");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}window.scrollTo(0,0)}
-var VERSAO="v3";
+var VERSAO="v4";
 var adm={turma:"",momento:"",acomp:"",versao:VERSAO};
 try{var sv=JSON.parse(localStorage.getItem("adm")||"{}");adm.turma=sv.turma||""}catch(e){}
 function saveAdm(){try{localStorage.setItem("adm",JSON.stringify({turma:adm.turma}))}catch(e){}}
@@ -194,12 +165,20 @@ function hashCpf(v){
   return Array.prototype.map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2)}).join("")})}
 var hdr=document.getElementById("hdr"),ftr=document.getElementById("ftr"),tpb=document.getElementById("tp");
 function setC(on){document.body.classList.toggle("consent",on);hdr.hidden=!on;ftr.hidden=!on}
+function maskPhone(v){var d=v.replace(/\D/g,"").slice(0,11);
+ if(d.length>10)return "("+d.slice(0,2)+") "+d.slice(2,7)+"-"+d.slice(7);
+ if(d.length>6)return "("+d.slice(0,2)+") "+d.slice(2,6)+"-"+d.slice(6);
+ if(d.length>2)return "("+d.slice(0,2)+") "+d.slice(2);return d}
+function phoneOk(v){var d=v.replace(/\D/g,"");return d.length===10||d.length===11}
 function admin(){
  stopSpeech();setC(false);app.textContent="";
  app.appendChild(el("h1","","Identificação do participante"));
  function fld(lab,n){var w=el("div","");w.style.margin="14px 0";w.appendChild(el("label","hd",lab));w.appendChild(n);app.appendChild(w);return n}
  function inp(v,ph){var i=el("input");i.type="text";i.value=v||"";i.autocomplete="off";if(ph)i.placeholder=ph;return i}
  function sel(opts,v){var s=el("select");s.appendChild(new Option("Selecione…",""));opts.forEach(function(o){s.appendChild(new Option(o[1],o[0]))});s.value=v||"";return s}
+ var nm=fld("Nome completo",inp("","Nome do participante"));
+ var tel=fld("Telefone de contato (com DDD)",inp("","(62) 99999-9999"));
+ tel.inputMode="tel";tel.maxLength=15;tel.oninput=function(){tel.value=maskPhone(tel.value)};
  var cpfIn=fld("CPF do participante",inp("","000.000.000-00"));
  cpfIn.inputMode="numeric";cpfIn.maxLength=14;cpfIn.oninput=function(){cpfIn.value=maskCpf(cpfIn.value)};
  var tu=fld("Turma",inp(adm.turma,"Ex.: Turma 1"));
@@ -208,13 +187,15 @@ function admin(){
  var er=el("div","err");app.appendChild(er);
  var go=el("button","p","Começar as perguntas");
  go.onclick=function(){
+  if(!nm.value.trim()){er.textContent="Informe o nome completo.";return}
+  if(!phoneOk(tel.value)){er.textContent="Telefone inválido. Informe com DDD (ex.: (62) 99999-9999).";return}
   if(!cpfOk(cpfIn.value)){er.textContent="CPF inválido. Confira os números.";return}
   if(!tu.value.trim()||!mo.value||!ac.value){er.textContent="Preencha todos os campos.";return}
   go.disabled=true;er.textContent="";
   hashCpf(cpfIn.value).then(function(h){
    go.disabled=false;
    if(R.some(function(r){return r.adm&&r.adm.cpf===h&&r.adm.momento===mo.value})){er.textContent="Este CPF já respondeu neste momento da coleta, neste aparelho.";return}
-   adm={cpf:h,turma:tu.value.trim(),momento:mo.value,acomp:ac.value,versao:VERSAO,consent:consentTs||new Date().toISOString()};
+   adm={cpf:h,nome:nm.value.trim(),telefone:tel.value.trim(),turma:tu.value.trim(),momento:mo.value,acomp:ac.value,versao:VERSAO,consent:consentTs||new Date().toISOString()};
    idx=0;q()
   }).catch(function(){go.disabled=false;er.textContent="Não foi possível proteger o CPF neste navegador. Abra o site pelo link https:// em um navegador atualizado."})};
  var row=el("div","row"),bk=el("button","","Voltar");bk.onclick=welcome;row.appendChild(bk);row.appendChild(go);app.appendChild(row);
@@ -268,9 +249,9 @@ function valid(z,a){
  return !!a;
 }
 function skip(z){
- var nd=(ans[KI.p08_aparelhos]||[]).indexOf("nenhum")>-1,nv=ans[KI.p12_freq_internet]==="Nunca";
- if(SKA.indexOf(z.k)>-1)return nd;
- if(SKB.indexOf(z.k)>-1)return nd||nv;
+ var nd=(ans[KI.p05_equipamentos]||[]).indexOf("nenhum")>-1;
+ if(z.k==="p06_motivo_nao_uso")return !nd;
+ if(SK_USO.indexOf(z.k)>-1)return nd;
  return false}
 function step(i,d){i+=d;while(i>=0&&i<Q.length&&skip(Q[i]))i+=d;return i}
 function blockOf(i){var b=0;BL.forEach(function(x,n){if(KI[x.k]<=i)b=n});return b}
@@ -282,12 +263,13 @@ function q(){
  var p=el("div","prog");var pi=el("i");pi.style.width=((idx+1)/Q.length*100)+"%";p.appendChild(pi);app.appendChild(p);
  if(z.i)app.appendChild(el("div","intro",z.i));
  if(z.box){app.appendChild(el("div","note",z.box.tag));
+  if(z.box.cap)app.appendChild(el("p","cap",z.box.cap));
   var ph=el("div","phone");ph.appendChild(el("div","who",z.box.who));ph.appendChild(el("div","bub",z.box.msg));
   if(z.box.img){var im=el("img");im.src=z.box.img;im.alt="";im.style.cssText="display:block;max-width:100%;max-height:420px;margin:0 auto 12px;border-radius:16px";ph.classList.add("sr");im.onerror=function(){im.remove();ph.classList.remove("sr")};app.appendChild(im)}
-  if(z.box.cap)app.appendChild(el("p","cap",z.box.cap));
   app.appendChild(ph)}
  if(z.h)app.appendChild(el("p","hd",z.h));
  app.appendChild(el("h1","",z.t));
+ if(z.sub)app.appendChild(el("p","note sub",z.sub));
  var last=step(idx,1)>=Q.length,nx=el("button","p",last?"Terminar":"Próxima"),er=el("div","err");
  function ok(){nx.disabled=!valid(z,ans[idx])}
  if(z.y==="m")app.appendChild(el("div","note","Pode marcar mais de uma."));
@@ -331,7 +313,7 @@ function q(){
  row.appendChild(bk);row.appendChild(nx);app.appendChild(row);ok();focusTop();narrate();
 }
 function hasEp(){return /^https:/.test(ENDPOINT)}
-function vals(r){var m=r.adm||{},o=[r.dev,r.id,r.ts,m.turma||"",m.momento||"",m.versao||"",m.acomp||"",m.consent||"",m.cpf||""];Q.forEach(function(z,k){var x=r.a[k];
+function vals(r){var m=r.adm||{},o=[r.dev,r.id,r.ts,m.turma||"",m.momento||"",m.versao||"",m.acomp||"",m.consent||"",m.cpf||"",m.nome||"",m.telefone||""];Q.forEach(function(z,k){var x=r.a[k];
  if(x==="__NA"){if(z.y==="m")z.o.forEach(function(){o.push("NA")});else o.push("NA");return}
  if(z.y==="m")z.o.forEach(function(op){o.push((x||[]).indexOf(op[0])>-1?1:0)});else o.push(x==null?"":x)});return o}
 function sync(){
@@ -360,7 +342,7 @@ function done(){stopSpeech();setC(false);
  focusTop();
 }
 function cols(){
- var h=["aparelho","id","data_hora","turma","momento","versao_instrumento","acompanhante","consentimento_data_hora","cpf"];
+ var h=["aparelho","id","data_hora","turma","momento","versao_instrumento","acompanhante","consentimento_data_hora","cpf","nome","telefone"];
  Q.forEach(function(z){if(z.y==="m")z.o.forEach(function(o){h.push(z.k+"_"+o[0])});else h.push(z.k)});return h}
 function csv(list){
  var rows=list.map(vals);
